@@ -1,7 +1,35 @@
 .RegistrationPage {
+  background-image: url("/src/assets/Background-01.png");
+
+  background-size: cover;
+  background-position: center;
+
+  .registrationWrapper {
+    border: 3px solid rgb(27, 139, 244);
+    gap: 3svh;
+  }
+  .formContainer {
+    width: 100%;
+    background-color: #e9ecf5;
+    border-radius: 1.8svh;
+  }
+
   form {
-    input {
-      border: 0.2vh solid #000;
+    .inputLabel {
+      font-weight: bold;
+    }
+    input,
+    select {
+      border: 0.2vh solid #fafafd;
+      font-size: 2svh;
+      background-color: #f4f5fa;
+    }
+  }
+  .headingLogo {
+    width: 100%;
+    border: 2px solid red;
+    .headingLogoImg {
+      width: 27svh;
     }
   }
 }

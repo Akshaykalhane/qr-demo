@@ -10,6 +10,9 @@ import { sendEmail } from "../../utils/sendEmail";
 import RegistrationStatusModal from "../../components/registration/Registration";
 import { checkExistingUser } from "../../utils/checkExistingUser";
 
+import logo from "../../assets/logo.png";
+import bottomLogo from "../../assets/tend_logo.png";
+
 function generateUniqueFileName() {
   const timestamp = Date.now().toString();
   const randomStr = Math.random().toString(36).substring(2, 10);
@@ -190,76 +193,90 @@ export default function RegistrationPage() {
 
   return (
     <div className="App RegistrationPage">
-      <div className="flex-col-center justify-content-start px-4 py-5">
-        <h3 className="fs-4 text-black text-center mb-4">
-          PLEASE REGISTER YOURSELF
-        </h3>
-        <form onSubmit={handleSubmit} className="w-100 p-1 p-md-3 p-lg-4">
-          <div className="mb-3">
-            <label className="form-label">Full Name*</label>
-            <input
-              type="text"
-              name="fullName"
-              placeholder="Enter your name"
-              className="form-control p-2 p-md-3 p-xl-2"
-              value={formData.fullName}
-              onChange={handleChange}
-              required
-            />
-          </div>
+      <div className="registrationWrapper flex-col-center justify-content-start px-4 py-3">
+        <div className="headingLogo flex-row-center ">
+          <img src={logo} className="headingLogoImg" alt="logo" />
+        </div>
+        <div className="formContainer flex-col-center px-3 py-4">
+          <h3 className="fs-5  text-center pt-2" style={{ color: "#fa5d00" }}>
+            PLEASE REGISTER YOURSELF
+          </h3>
+          <form onSubmit={handleSubmit} className="w-100 p-1 p-md-3 p-lg-4">
+            <div className="mb-2">
+              <label className="form-label inputLabel">Full Name*</label>
+              <input
+                type="text"
+                name="fullName"
+                placeholder="Enter your name"
+                className="form-control p-2 p-md-3 p-xl-2"
+                value={formData.fullName}
+                onChange={handleChange}
+                required
+              />
+            </div>
 
-          <div className="mb-3">
-            <label className="form-label">E-mail*</label>
-            <input
-              type="email"
-              name="email"
-              placeholder="Enter your email"
-              className="form-control p-2 p-md-3 p-xl-2"
-              value={formData.email}
-              onChange={handleChange}
-              required
-            />
-          </div>
+            <div className="mb-2">
+              <label className="form-label inputLabel">E-mail*</label>
+              <input
+                type="email"
+                name="email"
+                placeholder="Enter your email"
+                className="form-control p-2 p-md-3 p-xl-2"
+                value={formData.email}
+                onChange={handleChange}
+                required
+              />
+            </div>
 
-          <div className="mb-3">
-            <label className="form-label">Phone No*</label>
-            <input
-              type="number"
-              name="phone"
-              placeholder="Enter your phone number"
-              className="form-control p-2 p-md-3 p-xl-2"
-              value={formData.phone}
-              onChange={handleChange}
-              required
-            />
-          </div>
+            <div className="mb-2">
+              <label className="form-label inputLabel">Phone No*</label>
+              <input
+                type="number"
+                name="phone"
+                placeholder="Enter your phone number"
+                className="form-control p-2 p-md-3 p-xl-2"
+                value={formData.phone}
+                onChange={handleChange}
+                required
+              />
+            </div>
 
-          <div className="mb-3">
-            <label className="form-label">Category*</label>
+            <div className="mb-2">
+              <label className="form-label inputLabel">Category*</label>
+              <select
+                name="category"
+                className="form-select p-2 p-md-3 p-xl-2"
+                value={formData.category}
+                onChange={handleChange}
+                required
+              >
+                <option value="">Select Category</option>
+                <option value="student">Student</option>
+                <option value="professional">Professional</option>
+                <option value="business">Business</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
 
-            <select
-              name="category"
-              className="form-select p-2 p-md-3 p-xl-2"
-              value={formData.category}
-              onChange={handleChange}
-              required
-            >
-              <option value="">Select Category</option>
-              <option value="student">Student</option>
-              <option value="professional">Professional</option>
-              <option value="business">Business</option>
-              <option value="other">Other</option>
-            </select>
-          </div>
-
-          <button
-            type="submit"
-            className="btn btn-primary w-100 mt-5"
-            disabled={isUploading}
-          >
-            {isUploading ? "Submitting..." : "Submit"}
-          </button>
-        </form>
+            <div className="d-flex justify-content-center mt-3">
+              <button
+                type="submit"
+                className="btn"
+                style={{
+                  backgroundColor: "#f86f0d",
+                  color: "#fff",
+                  width: "40vw",
+                }}
+                disabled={isUploading}
+              >
+                {isUploading ? "Submitting..." : "Submit"}
+              </button>
+            </div>
+          </form>
+        </div>
+        <div className="headingLogo flex-row-center ">
+          <img src={bottomLogo} className="headingLogoImg" alt="logo" />
+        </div>
       </div>
 
       <RegistrationStatusModal
